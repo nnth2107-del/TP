@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tính tích phân theo Newton - Leibniz</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Algebra.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Calculus.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Solve.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:linear-gradient(135deg,#dbeafe,#f0fdf4);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:30px}
+.container{width:700px;background:#fff;border-radius:18px;padding:35px;box-shadow:0 15px 40px rgba(0,0,0,.15)}
+h1{text-align:center;color:#2563eb;margin-bottom:25px}
+label{display:block;margin-top:15px;font-weight:600}
+input{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #cbd5e1}
+button{width:100%;margin-top:25px;padding:14px;background:#2563eb;color:#fff;border:none;border-radius:12px;cursor:pointer}
+.result{margin-top:25px;padding:18px;background:#eff6ff;border-radius:12px}
+.code{background:#111827;color:#10f981;padding:10px;border-radius:10px;margin-top:10px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🧮 Tính tích phân xác định</h1>
+<label>Hàm số f(x)</label><input id="func" placeholder="x^2+3*x">
+<label>Cận dưới a</label><input id="a" placeholder="0">
+<label>Cận trên b</label><input id="b" placeholder="2">
+<button onclick="calc()">Tính tích phân</button>
+<div class="result" id="output">Nhập dữ liệu rồi nhấn nút tính.</div>
+</div>
+<script>
+function calc(){
+const func=document.getElementById("func").value.trim();
+const a=parseFloat(document.getElementById("a").value);
+const b=parseFloat(document.getElementById("b").value);
+const out=document.getElementById("output");
+if(!func||isNaN(a)||isNaN(b)){out.innerHTML="Vui lòng nhập đầy đủ dữ liệu.";return;}
+try{
+let primitive=nerdamer.integrate(func,'x').toString();
+let Fb=nerdamer(primitive,{x:b}).evaluate();
+let Fa=nerdamer(primitive,{x:a}).evaluate();
+let value=nerdamer(`(${Fb})-(${Fa})`).evaluate();
+out.innerHTML=`<b>Nguyên hàm:</b><div class="code">F(x)=${primitive}</div>
+<b>Kết quả:</b><div class="code">∫<sub>${a}</sub><sup>${b}</sup>${func}dx = ${value.text()}</div>`;
+}catch(e){out.innerHTML="Không thể tìm nguyên hàm của biểu thức này.";}
+}
+</script>
+</body></html>
